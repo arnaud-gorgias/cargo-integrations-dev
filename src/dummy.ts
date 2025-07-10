@@ -5,8 +5,15 @@ export const zodConnectorConfig = z.object({});
 export type ConnectorConfig = z.infer<typeof zodConnectorConfig>;
 
 export const zodReadActionConfig = z.object({
-  objectType: z.literal("product"),
-  id: z.union([z.string(), z.number()]),
+  promptName: z.string(),
+  inputVariables: z
+    .array(
+      z.object({
+        key: z.string(),
+        value: z.string(),
+      }),
+    )
+    .optional(),
 });
 
 export type ReadActionConfig = z.infer<typeof zodReadActionConfig>;

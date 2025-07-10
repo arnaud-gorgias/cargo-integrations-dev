@@ -25,7 +25,9 @@ export const readAction = async (
 
   const dummyClient = buildDummyClient();
 
-  const { objectType, id } = config;
+  const { promptName, inputVariables } = config;
+  console.log("PROMPT NAME", promptName);
+  console.log("INPUT VARIABLES", inputVariables);
 
   const response = await promptLayerClient.run({
     promptName: "cargo_integration",

@@ -27,18 +27,18 @@ export const buildApp = (dependencies: Dependencies) => {
       promptName: {
         title: "Prompt name",
         type: "string",
-        // oneOf: prompts.map((prompt) => ({
-        //   const: prompt.id.toString(),
-        //   title: prompt.prompt_name,
-        // })),
+        oneOf: prompts.map((prompt) => ({
+          const: prompt.id.toString(),
+          title: prompt.prompt_name,
+        })),
       },
-      mappings: {
+      inputVariables: {
         title: "Input variables",
         type: "array",
         items: {
           type: "object",
           properties: {
-            name: {
+            key: {
               title: "Key",
               type: "string",
             },
@@ -47,7 +47,7 @@ export const buildApp = (dependencies: Dependencies) => {
               type: "string",
             },
           },
-          required: ["name", "value"],
+          required: ["key", "value"],
         },
       },
     };
