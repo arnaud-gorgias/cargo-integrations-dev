@@ -1,4 +1,4 @@
-import { IntegrationManifest } from "../types";
+import type { IntegrationManifest } from "../types";
 import { productColumns } from "./schemas/product";
 
 const svg = `
@@ -28,18 +28,8 @@ export const manifest: IntegrationManifest = {
       config: {
         jsonSchema: {
           type: "object",
-          properties: {
-            objectType: {
-              title: "Object type",
-              type: "string",
-              oneOf: [{ const: "product", title: "Product" }],
-            },
-            id: {
-              $ref: "#/definitions/expression",
-              title: "ID",
-            },
-          },
-          required: ["objectType", "id"],
+          properties: {},
+          required: ["promptName"],
         },
         uiSchema: {
           id: {

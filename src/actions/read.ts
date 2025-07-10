@@ -1,9 +1,10 @@
-import { ConnectorConfig, ReadActionConfig } from "../dummy";
+import type { ConnectorConfig, ReadActionConfig } from "../dummy";
 import { buildDummyClient } from "../client";
-import {
+import type {
   IntegrationActionExecutePayload,
   IntegrationActionExecuteResult,
 } from "../../types";
+import { PromptLayer } from "promptlayer";
 
 export type ReadActionPayload = IntegrationActionExecutePayload<
   ConnectorConfig,
@@ -12,23 +13,29 @@ export type ReadActionPayload = IntegrationActionExecutePayload<
 
 export type ReadActionResult = IntegrationActionExecuteResult;
 
+const promptLayerClient = new PromptLayer({
+  apiKey: process.env.PROMPTLAYER_API_KEY,
+});
+
 export const readAction = async (
   payload: ReadActionPayload,
 ): Promise<ReadActionResult> => {
   const { config } = payload;
+  console.log("CONFIG", config);
 
   const dummyClient = buildDummyClient();
 
   const { objectType, id } = config;
 
-  const product = await dummyClient[objectType].get(id);
+  const response = await promptLayerClient.run({
+    promptName: "cargo_integration",
+    promptVersion: 1,
+  });
+  console.log(response);
 
   return {
     outcome: "executed",
-    data: product,
-    title:
-      product === undefined
-        ? `❌ ${objectType} not found`
-        : `✅ ${objectType} found`,
+    title: "Prompt executed",
+    data: {},
   };
 };

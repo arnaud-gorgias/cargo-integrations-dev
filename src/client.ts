@@ -1,5 +1,5 @@
 import axios from "axios";
-import { Product, zodProduct } from "./schemas/product";
+import { type Product, zodProduct } from "./schemas/product";
 import { z } from "zod";
 
 const BASE_URL = "https://dummyjson.com";
@@ -15,11 +15,11 @@ export type DummyClient = {
     }) => Promise<{ products: Product[] }>;
     get: (id: string) => Promise<Product | undefined>;
     create: (
-      properties: Partial<Record<keyof Product, any>>,
+      properties: Partial<Record<keyof Product, unknown>>,
     ) => Promise<Product>;
     update: (
       id: string,
-      properties: Partial<Record<keyof Product, any>>,
+      properties: Partial<Record<keyof Product, unknown>>,
     ) => Promise<Product>;
     delete: (id: string) => Promise<Product>;
   };
@@ -62,8 +62,8 @@ export const buildDummyClient = (): DummyClient => {
           }
 
           return parsedData.data;
-        } catch (error: any) {
-          if (error.statusCode === 404) {
+        } catch (error: unknown) {
+          if (error instanceof Error && error.message.includes("404")) {
             return undefined;
           }
 

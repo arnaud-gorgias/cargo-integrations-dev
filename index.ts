@@ -1,6 +1,5 @@
 import winston from "winston";
-import os from "os";
-
+import os from "node:os";
 import { config } from "./config";
 import { buildDummyIntegration } from "./src";
 import { buildApp } from "./app";

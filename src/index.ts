@@ -5,7 +5,7 @@ import { zodReadActionConfig, zodWriteActionConfig } from "./dummy";
 import { writeAction } from "./actions/write";
 import { readAction } from "./actions/read";
 import { validateAction } from "../utils";
-import { Integration } from "../types";
+import type { Integration } from "../types";
 
 export const buildDummyIntegration = (): Integration => {
   return {
