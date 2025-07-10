@@ -8,7 +8,6 @@ import type { Logger } from "winston";
 import bodyParser from "body-parser";
 import cors from "cors";
 import type { Integration } from "./types";
-import { getPrompts } from "./lib/promptlayer";
 
 type Dependencies = {
   logger: Logger;
@@ -21,37 +20,6 @@ export const buildApp = (dependencies: Dependencies) => {
   const integrationRouter = Router();
 
   integrationRouter.get("/manifest", async (req, res) => {
-    const prompts = await getPrompts();
-
-    integration.manifest.actions.read.config.jsonSchema.properties = {
-      promptName: {
-        title: "Prompt name",
-        type: "string",
-        oneOf: prompts.map((prompt) => ({
-          const: prompt.id.toString(),
-          title: prompt.prompt_name,
-        })),
-      },
-      inputVariables: {
-        title: "Input variables",
-        type: "array",
-        items: {
-          type: "object",
-          properties: {
-            key: {
-              title: "Key",
-              type: "string",
-            },
-            value: {
-              title: "Value",
-              type: "string",
-            },
-          },
-          required: ["key", "value"],
-        },
-      },
-    };
-
     res.json(integration.manifest);
   });
 

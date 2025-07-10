@@ -6,14 +6,15 @@ export type ConnectorConfig = z.infer<typeof zodConnectorConfig>;
 
 export const zodReadActionConfig = z.object({
   promptName: z.string(),
-  inputVariables: z
-    .array(
-      z.object({
-        key: z.string(),
-        value: z.string(),
-      }),
-    )
-    .optional(),
+  // releaseLabel: z.string(),
+  // inputVariables: z
+  //   .array(
+  //     z.object({
+  //       key: z.string(),
+  //       value: z.string(),
+  //     }),
+  //   )
+  //   .optional(),
 });
 
 export type ReadActionConfig = z.infer<typeof zodReadActionConfig>;

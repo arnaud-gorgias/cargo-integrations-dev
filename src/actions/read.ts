@@ -5,6 +5,7 @@ import type {
   IntegrationActionExecuteResult,
 } from "../../types";
 import { PromptLayer } from "promptlayer";
+import { getPrompts, getReleaseLabels } from "../../lib/promptlayer";
 
 export type ReadActionPayload = IntegrationActionExecutePayload<
   ConnectorConfig,
@@ -25,15 +26,17 @@ export const readAction = async (
 
   const dummyClient = buildDummyClient();
 
-  const { promptName, inputVariables } = config;
+  const { promptName } = config;
   console.log("PROMPT NAME", promptName);
-  console.log("INPUT VARIABLES", inputVariables);
+
+  const prompts = await getPrompts();
+  const releaseLabels = await getReleaseLabels(prompts);
+  console.log("RELEASE LABELS", releaseLabels);
 
   const response = await promptLayerClient.run({
     promptName: "cargo_integration",
     promptVersion: 1,
   });
-  console.log(response);
 
   return {
     outcome: "executed",

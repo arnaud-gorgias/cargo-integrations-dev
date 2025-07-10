@@ -1,3 +1,4 @@
+import type { Integration } from "../types";
 import { manifest } from "./manifest";
 import { authenticate } from "./authenticate";
 import { modelFetch } from "./model/fetch";
@@ -5,7 +6,7 @@ import { zodReadActionConfig, zodWriteActionConfig } from "./dummy";
 import { writeAction } from "./actions/write";
 import { readAction } from "./actions/read";
 import { validateAction } from "../utils";
-import type { Integration } from "../types";
+import { autocomplete } from "./autocomplete";
 
 export const buildDummyIntegration = (): Integration => {
   return {
@@ -22,6 +23,7 @@ export const buildDummyIntegration = (): Integration => {
           validateAction(payload.config, zodReadActionConfig),
       },
     },
+    autocomplete: (payload) => autocomplete(payload),
     model: {
       fetch: (payload) => modelFetch(payload),
     },

@@ -1,19 +1,41 @@
 type Prompt = {
   id: string;
   prompt_name: string;
+  tags: string[];
 };
 
 export async function getPrompts(): Promise<Prompt[]> {
-  const res = await fetch(
-    "https://api.promptlayer.com/api/dashboard/v2/workspaces/12214/prompt-registry-objects?per_page=500",
-    {
-      method: "GET",
-      headers: {
-        authorization:
-          "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc1MjEzOTcyMiwianRpIjoiNDZlODk0OWYtNGE4YS00MDlmLWJhNmUtOWY3ZjA3MjdlYzE3IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6MTUyMjUsIm5iZiI6MTc1MjEzOTcyMiwiZXhwIjoxNzUyNzQ0NTIyfQ.fzwJeY3As0lfS957lPn0p18z7tDrh_MczCOUzURQyK4",
-      },
+  const res = await fetch("https://api.promptlayer.com/prompt-templates", {
+    method: "GET",
+    headers: {
+      "X-API-KEY": process.env.PROMPTLAYER_API_KEY ?? "",
     },
-  );
+  });
   const data = await res.json();
   return data.items;
+}
+
+export async function getReleaseLabels(prompts: Prompt[]): Promise<string[]> {
+  const labels: string[] = [];
+
+  await Promise.all(
+    prompts.map(async (prompt) => {
+      const res = await fetch(
+        `https://api.promptlayer.com/prompt-templates/${prompt.id}/labels`,
+        {
+          method: "GET",
+          headers: {
+            "X-API-KEY": process.env.PROMPTLAYER_API_KEY ?? "",
+          },
+        },
+      );
+      const data = await res.json();
+      for (const label of data.release_labels as { release_label: string }[]) {
+        if (!labels.includes(label.release_label)) {
+          labels.push(label.release_label);
+        }
+      }
+    }),
+  );
+  return labels;
 }
