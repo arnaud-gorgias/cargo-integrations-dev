@@ -5,10 +5,10 @@ const svg = `
 `;
 
 export const manifest: IntegrationManifest = {
-  name: "Dummy",
-  url: "https://dummyjson.com",
+  name: "Gorgias - Custom Integrations",
+  url: "https://gorgias.com",
   icon: svg,
-  description: "Dummy integration",
+  description: "Custom integrations for Gorgias",
   color: "#b6b7fd",
   autocompletes: [
     {
@@ -50,9 +50,9 @@ export const manifest: IntegrationManifest = {
     },
   },
   actions: {
-    read: {
-      name: "Read",
-      description: "Read an object",
+    promptLayerRunPrompt: {
+      name: "PromptLayer - Run Prompt",
+      description: "Run a prompt from PromptLayer",
       config: {
         jsonSchema: {
           type: "object",
@@ -64,6 +64,10 @@ export const manifest: IntegrationManifest = {
             releaseLabel: {
               title: "Release label",
               type: "string",
+            },
+            inputVariables: {
+              $ref: "#/definitions/expression",
+              title: "Input variables",
             },
           },
           required: ["promptName", "releaseLabel"],
@@ -86,6 +90,9 @@ export const manifest: IntegrationManifest = {
                 releaseLabel: "",
               },
             },
+          },
+          inputVariables: {
+            "ui:widget": "ExpressionWidget",
           },
         },
       },

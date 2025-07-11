@@ -4,6 +4,19 @@ type Prompt = {
   tags: string[];
 };
 
+export type PromptResponse = {
+  prompt_blueprint: {
+    prompt_template: {
+      messages: {
+        content: {
+          type: "text";
+          text: string;
+        };
+      }[];
+    };
+  };
+};
+
 export async function getPrompts(): Promise<Prompt[]> {
   const res = await fetch("https://api.promptlayer.com/prompt-templates", {
     method: "GET",

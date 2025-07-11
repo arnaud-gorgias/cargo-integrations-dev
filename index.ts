@@ -1,7 +1,7 @@
 import winston from "winston";
 import os from "node:os";
 import { config } from "./config";
-import { buildDummyIntegration } from "./src";
+import { buildIntegration } from "./src";
 import { buildApp } from "./app";
 
 const logger = winston.createLogger({
@@ -10,9 +10,9 @@ const logger = winston.createLogger({
   transports: [new winston.transports.Console()],
 });
 
-const dummyIntegration = buildDummyIntegration();
+const integration = buildIntegration();
 
-const app = buildApp({ logger, integration: dummyIntegration });
+const app = buildApp({ logger, integration });
 
 app.listen(config.port, async () => {
   logger.info("server.running", {

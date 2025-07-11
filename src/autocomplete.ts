@@ -2,7 +2,7 @@ import type {
   IntegrationAutocompletePayload,
   IntegrationAutocompleteResult,
 } from "../types";
-import type { ConnectorConfig } from "./dummy";
+import type { ConnectorConfig } from "./schemas";
 import { getPrompts, getReleaseLabels } from "../lib/promptlayer";
 
 export type AutocompletePayload = IntegrationAutocompletePayload<

@@ -2,23 +2,17 @@ import type { Integration } from "../types";
 import { manifest } from "./manifest";
 import { authenticate } from "./authenticate";
 import { modelFetch } from "./model/fetch";
-import { zodReadActionConfig, zodWriteActionConfig } from "./dummy";
-import { writeAction } from "./actions/write";
-import { readAction } from "./actions/read";
+import { zodReadActionConfig } from "./schemas";
+import { promptLayerRunPromptAction } from "./actions/promptlayer/run-prompt";
 import { validateAction } from "../utils";
 import { autocomplete } from "./autocomplete";
 
-export const buildDummyIntegration = (): Integration => {
+export const buildIntegration = (): Integration => {
   return {
     manifest,
     actions: {
-      write: {
-        execute: (payload) => writeAction(payload),
-        validate: async (payload) =>
-          validateAction(payload.config, zodWriteActionConfig),
-      },
-      read: {
-        execute: (payload) => readAction(payload),
+      promptLayerRunPrompt: {
+        execute: (payload) => promptLayerRunPromptAction(payload),
         validate: async (payload) =>
           validateAction(payload.config, zodReadActionConfig),
       },
