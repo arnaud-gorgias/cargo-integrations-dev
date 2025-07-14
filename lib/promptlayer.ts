@@ -18,12 +18,15 @@ export type PromptResponse = {
 };
 
 export async function getPrompts(): Promise<Prompt[]> {
-  const res = await fetch("https://api.promptlayer.com/prompt-templates", {
-    method: "GET",
-    headers: {
-      "X-API-KEY": process.env.PROMPTLAYER_API_KEY ?? "",
+  const res = await fetch(
+    "https://api.promptlayer.com/prompt-templates?per_page=500",
+    {
+      method: "GET",
+      headers: {
+        "X-API-KEY": process.env.PROMPTLAYER_API_KEY ?? "",
+      },
     },
-  });
+  );
   const data = await res.json();
   return data.items;
 }
