@@ -1,6 +1,8 @@
 import z, { ZodIssue } from "zod";
-import { IntegrationActionValidateResult } from "../types";
-import { IntegrationColumnType } from "../types";
+import type {
+  IntegrationColumnType,
+  IntegrationActionValidateResult,
+} from "../types";
 
 export const reshapeZodSchemaToColumnType = (
   schema: Zod.ZodType,

@@ -1,5 +1,5 @@
-import type { ConnectorConfig } from "../../../schemas";
 import { z } from "zod";
+import type { ConnectorConfig } from "../../../schemas";
 import type {
   IntegrationActionExecutePayload,
   IntegrationActionExecuteResult,
