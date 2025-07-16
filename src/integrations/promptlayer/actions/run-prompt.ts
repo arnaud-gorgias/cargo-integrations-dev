@@ -1,14 +1,23 @@
-import type { ConnectorConfig, ReadActionConfig } from "../../schemas";
-import type { PromptResponse } from "../../../lib/promptlayer";
+import type { ConnectorConfig } from "../../../schemas";
+import { z } from "zod";
 import type {
   IntegrationActionExecutePayload,
   IntegrationActionExecuteResult,
-} from "../../../types";
+} from "../../../../types";
+import type { PromptResponse } from "../../../../lib/promptlayer";
 import { PromptLayer } from "promptlayer";
+
+export const zodRunPromptActionConfig = z.object({
+  promptName: z.string(),
+  releaseLabel: z.string(),
+  inputVariables: z.string().optional(),
+});
+
+export type RunPromptActionConfig = z.infer<typeof zodRunPromptActionConfig>;
 
 export type RunPromptActionPayload = IntegrationActionExecutePayload<
   ConnectorConfig,
-  ReadActionConfig
+  RunPromptActionConfig
 >;
 
 export type RunPromptActionResult = IntegrationActionExecuteResult;
@@ -17,7 +26,7 @@ const promptLayerClient = new PromptLayer({
   apiKey: process.env.PROMPTLAYER_API_KEY,
 });
 
-export const promptLayerRunPromptAction = async (
+export const runPromptAction = async (
   payload: RunPromptActionPayload,
 ): Promise<RunPromptActionResult> => {
   const { config } = payload;
