@@ -1,7 +1,6 @@
 import winston from "winston";
 import os from "node:os";
 import { config } from "./config";
-import { buildIntegration } from "./src";
 import { buildApp } from "./app";
 
 const logger = winston.createLogger({
@@ -10,9 +9,7 @@ const logger = winston.createLogger({
   transports: [new winston.transports.Console()],
 });
 
-const integration = buildIntegration();
-
-const app = buildApp({ logger, integration });
+const app = buildApp({ logger });
 
 app.listen(config.port, async () => {
   logger.info("server.running", {
@@ -25,5 +22,9 @@ app.listen(config.port, async () => {
     platform: os.platform(),
     osRelease: os.release(),
     totalMemory: `${(os.totalmem() / 1024 ** 3).toFixed(2)} GB`, // bytes to GB
+  });
+
+  logger.info("integrations.loaded", {
+    integrations: config.integrations,
   });
 });

@@ -1,13 +1,15 @@
 import type { Integration } from "../types";
-import { manifest } from "./manifest";
 import { authenticate } from "./authenticate";
 import { modelFetch } from "./model/fetch";
 import { zodReadActionConfig } from "./schemas";
 import { promptLayerRunPromptAction } from "./actions/promptlayer/run-prompt";
 import { validateAction } from "../utils";
 import { autocomplete } from "./autocomplete";
+import { getManifest } from "./manifests";
 
-export const buildIntegration = (): Integration => {
+export const buildIntegration = (integrationSlug: string): Integration => {
+  const manifest = getManifest(integrationSlug);
+
   return {
     manifest,
     actions: {
