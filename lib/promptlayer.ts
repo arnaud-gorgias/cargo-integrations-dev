@@ -5,14 +5,22 @@ type Prompt = {
 };
 
 export type PromptResponse = {
+  raw_response: {
+    choices: {
+      message: {
+        content: string;
+      };
+    }[];
+  };
   prompt_blueprint: {
-    prompt_template: {
-      messages: {
-        content: {
-          type: "text";
-          text: string;
+    metadata: {
+      model: {
+        parameters: {
+          response_format: {
+            type: string;
+          };
         };
-      }[];
+      };
     };
   };
 };

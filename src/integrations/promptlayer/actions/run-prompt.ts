@@ -34,18 +34,44 @@ export const runPromptAction = async (
   const { promptName, releaseLabel } = config;
   const inputVariables = JSON.parse(config.inputVariables ?? "{}");
 
-  const response = (await promptLayerClient.run({
-    promptName,
-    promptReleaseLabel: releaseLabel,
-    inputVariables,
-  })) as PromptResponse;
-  const content = response.prompt_blueprint.prompt_template.messages[1].content;
+  try {
+    const response = (await promptLayerClient.run({
+      promptName,
+      promptReleaseLabel: releaseLabel,
+      inputVariables,
+    })) as PromptResponse;
+    const content = response.raw_response.choices[0].message.content;
+    const format =
+      response.prompt_blueprint.metadata.model.parameters.response_format.type;
 
-  return {
-    outcome: "executed",
-    title: "Prompt executed",
-    data: {
-      ...content,
-    },
-  };
+    if (format === "json_object") {
+      return {
+        outcome: "executed",
+        title: "Prompt executed",
+        data: {
+          success: true,
+          content: JSON.parse(content),
+          response_format: format,
+        },
+      };
+    }
+    return {
+      outcome: "executed",
+      title: "Prompt executed",
+      data: {
+        success: true,
+        content,
+        response_format: format,
+      },
+    };
+  } catch (error) {
+    return {
+      outcome: "executed",
+      title: "Prompt executed",
+      data: {
+        success: false,
+        error,
+      },
+    };
+  }
 };
