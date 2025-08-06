@@ -71,7 +71,7 @@ export const runPromptAction = async (
       title: "Prompt executed",
       data: {
         success: false,
-        error,
+        error: error instanceof Error ? error.message : error,
       },
     };
   }
