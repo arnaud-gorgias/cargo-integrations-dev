@@ -6,7 +6,7 @@ export const config = {
   host: process.env.HOST!,
   port: parseInt(process.env.PORT!, 10),
   environment: process.env.NODE_ENV,
-  integrations: ["promptlayer", "gorgias"] as const,
+  integrations: ["promptlayer"] as const,
 };
 
 export type IntegrationSlug = (typeof config.integrations)[number];

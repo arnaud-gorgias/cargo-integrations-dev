@@ -41,27 +41,28 @@ export const runPromptAction = async (
       inputVariables,
     })) as PromptResponse;
     const content = response.raw_response.choices[0].message.content;
-    const format =
-      response.prompt_blueprint.metadata.model.parameters.response_format.type;
+    const responseFormat =
+      response.prompt_blueprint.metadata.model.parameters.response_format;
 
-    if (format === "json_object") {
+    if (responseFormat?.type === "json_object") {
       return {
         outcome: "executed",
         title: "Prompt executed",
         data: {
           success: true,
-          content: JSON.parse(content),
-          response_format: format,
+          content: JSON.parse(content || "{}"),
+          response_format: "json_object",
         },
       };
     }
+
     return {
       outcome: "executed",
       title: "Prompt executed",
       data: {
         success: true,
         content,
-        response_format: format,
+        response_format: "text",
       },
     };
   } catch (error) {
