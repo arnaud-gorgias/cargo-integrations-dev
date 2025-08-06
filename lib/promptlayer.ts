@@ -54,7 +54,8 @@ export async function getReleaseLabels(prompts: Prompt[]): Promise<string[]> {
         },
       );
       const data = await res.json();
-      for (const label of data.release_labels as { release_label: string }[]) {
+      const releaseLabels = data.release_labels ?? [];
+      for (const label of releaseLabels as { release_label: string }[]) {
         if (!labels.includes(label.release_label)) {
           labels.push(label.release_label);
         }
