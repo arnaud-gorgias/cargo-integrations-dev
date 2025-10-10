@@ -32,7 +32,24 @@ export const runPromptAction = async (
   const { config } = payload;
 
   const { promptName, releaseLabel } = config;
-  const inputVariables = JSON.parse(config.inputVariables ?? "{}");
+
+  let inputVariables: Record<string, unknown>;
+  try {
+    inputVariables = config.inputVariables
+      ? JSON.parse(config.inputVariables)
+      : {};
+  } catch (parseError) {
+    return {
+      outcome: "executed",
+      title: "Invalid input variables",
+      data: {
+        success: false,
+        error: `Failed to parse inputVariables as JSON: ${
+          parseError instanceof Error ? parseError.message : parseError
+        }`,
+      },
+    };
+  }
 
   try {
     const response = (await promptLayerClient.run({
