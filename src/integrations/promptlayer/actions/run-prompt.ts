@@ -52,14 +52,24 @@ export const runPromptAction = async (
   }
 
   try {
+    const template = await promptLayerClient.templates.get(promptName, {
+      label: releaseLabel,
+    });
+    const provider = template?.metadata?.model?.provider;
     const response = (await promptLayerClient.run({
       promptName,
       promptReleaseLabel: releaseLabel,
       inputVariables,
+      ...(provider === "anthropic" && {
+        modelParameterOverrides: {
+          max_tokens: 1024,
+        },
+      }),
     })) as PromptResponse;
-    const content = response.raw_response.choices[0].message.content;
-    const responseFormat =
-      response.prompt_blueprint.metadata.model.parameters.response_format;
+    const messages = response.prompt_blueprint.prompt_template.messages;
+    const content = messages.slice(-1)[0].content.slice(-1)[0].text;
+    const metadata = response.prompt_blueprint.metadata;
+    const responseFormat = metadata.model.parameters.response_format;
 
     if (responseFormat?.type === "json_object") {
       return {

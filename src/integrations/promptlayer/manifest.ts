@@ -60,6 +60,7 @@ export const promptlayerManifest: IntegrationManifest = {
             "ui:options": {
               slug: "listPrompts",
               allowRefresh: true,
+              allowExpression: true,
               params: {},
             },
           },

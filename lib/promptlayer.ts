@@ -13,6 +13,13 @@ export type PromptResponse = {
     }[];
   };
   prompt_blueprint: {
+    prompt_template: {
+      messages: {
+        content: {
+          text: string;
+        }[];
+      }[];
+    };
     metadata: {
       model: {
         parameters: {
