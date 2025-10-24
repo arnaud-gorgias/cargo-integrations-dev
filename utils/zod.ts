@@ -5,7 +5,7 @@ import type {
 } from "../types";
 
 export const reshapeZodSchemaToColumnType = (
-  schema: Zod.ZodType,
+  schema: z.ZodType,
 ): IntegrationColumnType => {
   const def: any = schema._def;
   const type: any =
