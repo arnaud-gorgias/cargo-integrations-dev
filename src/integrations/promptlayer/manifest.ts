@@ -3,7 +3,7 @@ import type { IntegrationManifest } from "../../../types";
 const svg = `<svg height="24" width="24" viewBox="0 0 600 600"><text x="50%" y="60%" fontSize="600" textAnchor="middle" dominantBaseline="middle">🍰</text></svg>`;
 
 export const promptlayerManifest: IntegrationManifest = {
-  name: "PromptLayer",
+  name: "PromptLayer - Dev (DO NOT USE)",
   url: "https://promptlayer.com",
   icon: svg,
   description: "Custom integrations for PromptLayer",

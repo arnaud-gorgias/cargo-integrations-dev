@@ -34,7 +34,6 @@
     "jsonschema": "^1.4.1",
     "nodemon": "^3.1.7",
     "openai": "^6.6.0",
-    "p-retry": "4.6.2",
     "promptlayer": "^1.0.51",
     "ts-node": "^10.9.2",
     "winston": "^3.17.0",
